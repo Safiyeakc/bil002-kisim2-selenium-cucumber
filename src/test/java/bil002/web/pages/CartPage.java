@@ -23,7 +23,7 @@ public class CartPage extends BasePage {
 
     public CartPage acikOlanaKadarBekle() {
         wait.until(ExpectedConditions.urlContains("/view_cart"));
-        gorunurOlana(urunAdi);
+        yogunlukGecenekadarBekle(urunAdi);
         return this;
     }
 
@@ -49,6 +49,7 @@ public class CartPage extends BasePage {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(urunAdi));
         // Silmenin sunucuda da kalıcı olduğunu görmek için sayfayı yeniliyoruz
         driver.navigate().refresh();
+        yogunlukGecenekadarBekle(bosSepetMesaji);
     }
 
     public String bosSepetMesaji() {

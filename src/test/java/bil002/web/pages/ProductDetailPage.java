@@ -1,6 +1,7 @@
 package bil002.web.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 
 /**
@@ -22,8 +23,7 @@ public class ProductDetailPage extends BasePage {
     }
 
     public ProductDetailPage ac(int urunId) {
-        driver.get(SITE + "/product_details/" + urunId);
-        gorunurOlana(urunAdi);
+        sayfayiAc(SITE + "/product_details/" + urunId, urunAdi);
         return this;
     }
 
@@ -36,10 +36,26 @@ public class ProductDetailPage extends BasePage {
         return Fiyat.sayiyaCevir(metniAl(fiyat));
     }
 
+    /**
+     * Adedi yazar ve "Add to cart"a basar; "Added!" penceresinin açılmasını bekler.
+     * Site yoğunken sepete ekleme isteği (arka planda AJAX) cevapsız kalabiliyor ve pencere
+     * hiç açılmıyor. Bu durumda sayfayı yenileyip en fazla 3 kez yeniden deneriz.
+     */
     public void sepeteEkle(int adet) {
-        yaz(adetKutusu, String.valueOf(adet));
-        tikla(sepeteEkleButonu);
-        gorunurOlana(eklendiPenceresi);
+        for (int deneme = 1; ; deneme++) {
+            yaz(adetKutusu, String.valueOf(adet));
+            tikla(sepeteEkleButonu);
+            try {
+                gorunurOlana(eklendiPenceresi);
+                return;
+            } catch (TimeoutException e) {
+                if (deneme == 3) {
+                    throw e;
+                }
+                driver.navigate().refresh();
+                yogunlukGecenekadarBekle(adetKutusu);
+            }
+        }
     }
 
     public void sepeteGit() {

@@ -26,8 +26,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage ac() {
-        driver.get(SITE + "/login");
-        gorunurOlana(girisButonu);
+        sayfayiAc(SITE + "/login", girisButonu);
         return this;
     }
 

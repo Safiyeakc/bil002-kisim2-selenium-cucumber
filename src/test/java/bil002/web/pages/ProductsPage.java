@@ -22,8 +22,7 @@ public class ProductsPage extends BasePage {
     }
 
     public ProductsPage ac() {
-        driver.get(SITE + "/products");
-        gorunurOlana(aramaKutusu);
+        sayfayiAc(SITE + "/products", aramaKutusu);
         return this;
     }
 
@@ -32,6 +31,7 @@ public class ProductsPage extends BasePage {
         tikla(aramaButonu);
         // Arama sonrası adres "?search=..." olur ve başlık "Searched Products"a döner
         wait.until(ExpectedConditions.urlContains("search="));
+        yogunlukGecenekadarBekle(sayfaBasligi);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(sayfaBasligi, "SEARCHED"));
     }
 
