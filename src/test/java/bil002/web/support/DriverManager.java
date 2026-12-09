@@ -26,6 +26,12 @@ public final class DriverManager {
         options.addArguments("--incognito");
         options.addArguments("--disable-notifications");
 
+        // Headless (penceresiz) mod: "mvn test -Pheadless" veya "-Dheadless=true" ile açılır
+        if (headlessMi()) {
+            options.addArguments("--headless=new");
+            options.addArguments("--disable-dev-shm-usage");
+        }
+
         // automationexercise.com reklam ve çerez (consent) pencereleri açıyor; bunlar tıklamaları
         // engelleyip testleri kırılgan yapıyor. Reklam sunucularının adreslerini "hiçbir yere"
         // yönlendirerek bu pencerelerin hiç yüklenmemesini sağlıyoruz.
@@ -48,6 +54,10 @@ public final class DriverManager {
 
         driver = new ChromeDriver(options);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+    }
+
+    public static boolean headlessMi() {
+        return Boolean.parseBoolean(System.getProperty("headless", "false"));
     }
 
     public static WebDriver getDriver() {

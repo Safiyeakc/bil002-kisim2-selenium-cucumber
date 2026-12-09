@@ -15,7 +15,19 @@
         <selenium.version>4.54.0</selenium.version>
         <cucumber.version>7.34.9</cucumber.version>
         <junit.version>5.14.2</junit.version>
+        <!-- Varsayılan: tarayıcı görünür açılır. "mvn test -Pheadless" ya da "-Dheadless=true" ile gizli çalışır -->
+        <headless>false</headless>
     </properties>
+
+    <profiles>
+        <!-- mvn test -Pheadless : Chrome pencere açmadan (arka planda) çalışır; CI için -->
+        <profile>
+            <id>headless</id>
+            <properties>
+                <headless>true</headless>
+            </properties>
+        </profile>
+    </profiles>
 
     <dependencyManagement>
         <dependencies>
@@ -84,6 +96,10 @@
                     <!-- Türkçe karakterler konsolda düzgün görünsün -->
                     <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8</argLine>
                     <!-- Yalnızca koşucu sınıfını çalıştır; feature'ları o bulur -->
+                    <!-- headless ayarını test JVM'ine aktar -->
+                    <systemPropertyVariables>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
                     <includes>
                         <include>**/CucumberTestRunner.java</include>
                     </includes>
